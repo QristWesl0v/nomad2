@@ -14,7 +14,8 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: |
-        gradle assembleDebug > log.txt 2>&1 || { grep -A12 -E "error:|What went wrong" log.txt; exit 1; }
+          gradle assembleDebug > log.txt 2>&1 || { grep -A12 -E "error:|What went wrong" log.txt; exit 1; }
+        working-directory: NomadLauncher
       - uses: actions/upload-artifact@v4
         with:
           name: nomad-apk
